@@ -1,0 +1,87 @@
+{
+  "name": "mlx-nn",
+  "version": "0.1.0",
+  "description": "Pure-JavaScript neural network graph, parameter-tree, loss, optimizer, and Hugging Face safetensors loader for Apple Silicon Node.js, built on mlx-core.",
+  "license": "MIT",
+  "author": "Ivo Putzer",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./layers": {
+      "types": "./lib/layers.d.ts",
+      "default": "./lib/layers.js"
+    },
+    "./losses": {
+      "types": "./lib/losses.d.ts",
+      "default": "./lib/losses.js"
+    },
+    "./optimizers": {
+      "types": "./lib/optimizers.d.ts",
+      "default": "./lib/optimizers.js"
+    },
+    "./io": {
+      "types": "./lib/io.d.ts",
+      "default": "./lib/io.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ivoputzer/mlx-nn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ivoputzer/mlx-nn/issues"
+  },
+  "homepage": "https://github.com/ivoputzer/mlx-nn#readme",
+  "keywords": [
+    "mlx",
+    "apple-silicon",
+    "metal",
+    "neural-network",
+    "deep-learning",
+    "safetensors",
+    "huggingface",
+    "quantization",
+    "autograd",
+    "machine-learning"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && tsc -p test/types/tsconfig.json --noEmit",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" test/unit/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" test/unit/*.test.js",
+    "test:examples": "node examples/01-mlp-compiled-train.js && node examples/02-quantized-transformer-kvcache.js",
+    "fuzz": "yieldx test/fuzz -m \"\\.fuzz\\.js$\"",
+    "test:parity": "node --test test/parity/differential.test.js"
+  },
+  "dependencies": {
+    "mlx-core": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^9.25.0",
+    "neostandard": "^0.12.0",
+    "typescript": "^5.8.3",
+    "yieldx": "^0.0.0-draft.2"
+  }
+}

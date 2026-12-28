@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+*.tgz
+*.lcov
+lcov.info
+.DS_Store
+PROMPT.md
