@@ -68,7 +68,7 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/unit/**/*.test.js\"",
-    "test:examples": "node examples/01-mlp-compiled-train.js && node examples/02-quantized-transformer-kvcache.js",
+    "test:examples": "node --test test/examples/examples-smoke.test.js",
     "fuzz": "yieldx test/fuzz -m \"\\.fuzz\\.js$\"",
     "test:parity": "node --test test/parity/differential.test.js"
   },

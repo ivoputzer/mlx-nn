@@ -8,6 +8,7 @@ import {
   concat,
   evalSync,
   formatBytes,
+  isMetalAvailable,
   max,
   memorySnapshot,
   slice,
@@ -26,6 +27,11 @@ import {
   loadWeights,
   quantize
 } from '../index.js'
+
+if (!isMetalAvailable()) {
+  console.log('Skipping 02-quantized-transformer-kvcache.js: no Apple Silicon Metal GPU device accessible.')
+  process.exit(0)
+}
 
 class Qwen3Block extends Module {
   constructor (dims = 64, numHeads = 4, numKvHeads = 2, hiddenDims = 128) {

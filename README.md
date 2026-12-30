@@ -104,6 +104,10 @@ using cache = new KVCache({ step: 256 })
 | `mlx-nn/optimizers` | `valueAndGrad`, `compileTrainStep`, `clipGradNorm`, `Optimizer`, `SGD`, `Adam`, `AdamW`, `Lion`, LR schedules |
 | `mlx-nn/io` | `resolveModelDir`, `loadWeights`, `saveWeights` |
 
+## Runnable Examples
+
+Self-contained zero-leak showcases (`01`–`07`, covering compiled MLPs, 4-bit GQA + `KVCache`, QLoRA adapter surgery, sharded `.safetensors` + tied embeddings, Whisper/TTS 1D audio convs, 2D U-Net/VAE spatial blocks, and contrastive bi-encoders) live in **[`examples/`](./examples/README.md)** (`npm run test:examples`).
+
 ## License
 
 [MIT](./LICENSE)

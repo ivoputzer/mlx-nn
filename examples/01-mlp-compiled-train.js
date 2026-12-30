@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { clearCache, evalSync, formatBytes, memorySnapshot, tidy } from 'mlx-core'
+import { clearCache, evalSync, formatBytes, isMetalAvailable, memorySnapshot, tidy } from 'mlx-core'
 import { randomNormal, randomRandint, randomSeed } from 'mlx-core/random'
 import {
   AdamW,
@@ -11,6 +11,11 @@ import {
   cosineDecay,
   crossEntropy
 } from '../index.js'
+
+if (!isMetalAvailable()) {
+  console.log('Skipping 01-mlp-compiled-train.js: no Apple Silicon Metal GPU device accessible.')
+  process.exit(0)
+}
 
 randomSeed(42)
 tidy(() => evalSync(randomNormal([1])))
