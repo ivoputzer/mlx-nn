@@ -1,6 +1,6 @@
 # `mlx-nn`
 [![cd](https://img.shields.io/github/actions/workflow/status/ivoputzer/mlx-nn/cd.yml?style=flat-square&label=cd)](https://github.com/ivoputzer/mlx-nn/actions/workflows/cd.yml)
-[![dependencies](https://img.shields.io/badge/dependencies-1-blue.svg?style=flat-square&colorB=44CC11)](package.json)
+[![dependencies](https://img.shields.io/badge/dependencies-1%20(mlx--core)-blue.svg?style=flat-square&colorB=44CC11)](package.json)
 [![linter](https://img.shields.io/badge/style-neostandard-brightgreen.svg?style=flat-square)](https://github.com/neostandard/neostandard)
 [![coverage](https://img.shields.io/coverallsCoverage/github/ivoputzer/mlx-nn?branch=main&style=flat-square)](https://coveralls.io/github/ivoputzer/mlx-nn?branch=main)
 [![platform](https://img.shields.io/badge/platform-darwin--arm64-blue.svg?style=flat-square)](https://github.com/ml-explore/mlx)

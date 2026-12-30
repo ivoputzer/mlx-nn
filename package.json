@@ -1,6 +1,6 @@
 {
   "name": "mlx-nn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pure-JavaScript neural network graph, parameter-tree, loss, optimizer, and Hugging Face safetensors loader for Apple Silicon Node.js, built on mlx-core.",
   "license": "MIT",
   "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",

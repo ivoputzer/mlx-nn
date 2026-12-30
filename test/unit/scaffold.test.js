@@ -21,7 +21,7 @@ function isCoveredByFilesWhitelist (relPath, filesWhitelist) {
 describe('package scaffold invariants', () => {
   it('enforces single mlx-core dependency, ESM mode, and matching author in LICENSE', async () => {
     assert.equal(pkg.name, 'mlx-nn')
-    assert.equal(pkg.version, '0.1.0')
+    assert.equal(pkg.version, '0.1.1')
     assert.equal(pkg.homepage, 'https://github.com/ivoputzer/mlx-nn#readme')
     assert.equal(pkg.repository?.url, 'git+https://github.com/ivoputzer/mlx-nn.git')
     assert.equal(pkg.bugs?.url, 'https://github.com/ivoputzer/mlx-nn/issues')

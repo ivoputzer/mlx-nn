@@ -59,6 +59,6 @@ describe('Package Subpath Exports & TypeScript Declaration Parity', () => {
       )
     }
 
-    assert.equal(rootMod.version, '0.1.0')
+    assert.equal(rootMod.version, '0.1.1')
   })
 })
