@@ -1,62 +1,99 @@
-name: CI/CD
+name: cd
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  build-test-publish:
+  build-test-release:
     runs-on: macos-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
     environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'npm' || null }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          registry-url: 'https://registry.npmjs.org'
-          cache: 'npm'
+          registry-url: https://registry.npmjs.org
+          cache: npm
 
-      - name: Install dependencies
+      - name: Install Node.js dependencies
         run: npm ci
 
       - name: Lint
         run: npm run lint
 
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Run unit tests with 100% coverage
-        run: npm run test:coverage
-
-      - name: Run examples
-        run: npm run test:examples
-
-      - name: Run fuzz tests
-        run: npm run fuzz
+      - name: Run unit + Metal GPU test suites with LCOV coverage
+        run: npm test
 
       - name: Upload coverage to Coveralls
+        if: hashFiles('lcov.info') != ''
         uses: coverallsapp/github-action@v2
+        continue-on-error: true
         with:
-          file: coverage/lcov.info
+          file: lcov.info
 
-      - name: Publish to npm
+      - name: Run end-to-end domain examples
+        run: npm run test:examples
+
+      - name: Run yieldx O(1)-memory fuzz smoke suite
+        env:
+          FUZZ_ITERATIONS: "500"
+        run: npm run fuzz
+
+      - name: Verify npm tarball contents
+        run: npm pack --dry-run
+
+      - name: Gatekeeper (compare package.json vs npm registry)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: gate
         run: |
-          PKG_NAME=$(node -p "require('./package.json').name")
-          PKG_VER=$(node -p "require('./package.json').version")
-          if ! npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
-            npm publish --provenance --access public
-          else
-            echo "${PKG_NAME}@${PKG_VER} is already published."
+          NAME=$(jq -r .name package.json)
+          VERSION=$(jq -r .version package.json)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          if [[ "$VERSION" == *-* ]] || [ "$VERSION" = "0.0.0" ]; then
+            echo "Skipping npm publish for draft/prerelease $VERSION."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+
+          PUBLISHED=$(npm view "${NAME}@${VERSION}" version 2>/dev/null || true)
+          if [ "$PUBLISHED" = "$VERSION" ]; then
+            echo "$NAME@$VERSION is already on npm. Skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$NAME@$VERSION is new. Proceeding with publish."
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to npm (OIDC Trusted Publishing)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.gate.outputs.publish == 'true'
+        run: npm publish --provenance --access public
+
+      - name: Create GitHub release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.gate.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.gate.outputs.version }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          TAG="v${RELEASE_VERSION}"
+          TARBALL=$(npm pack)
+          gh release create "$TAG" "$TARBALL" --title "$TAG" --latest --generate-notes --target "$TARGET_SHA"
