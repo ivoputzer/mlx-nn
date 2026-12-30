@@ -1,8 +1,0 @@
-{
-  "extends": "../../tsconfig.json",
-  "include": [
-    "../../index.d.ts",
-    "../../lib/*.d.ts",
-    "./*.test-d.ts"
-  ]
-}

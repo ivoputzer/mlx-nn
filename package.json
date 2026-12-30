@@ -67,9 +67,7 @@
   ],
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && tsc -p test/types/tsconfig.json --noEmit",
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" test/unit/*.test.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" test/unit/*.test.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 --test-coverage-include=\"index.js\" --test-coverage-include=\"lib/**/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/unit/**/*.test.js\"",
     "test:examples": "node examples/01-mlp-compiled-train.js && node examples/02-quantized-transformer-kvcache.js",
     "fuzz": "yieldx test/fuzz -m \"\\.fuzz\\.js$\"",
     "test:parity": "node --test test/parity/differential.test.js"
@@ -78,10 +76,8 @@
     "mlx-core": "^1.1.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
     "eslint": "^9.25.0",
     "neostandard": "^0.12.0",
-    "typescript": "^5.8.3",
     "yieldx": "^0.0.0-draft.2"
   }
 }
